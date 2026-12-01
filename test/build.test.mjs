@@ -42,7 +42,7 @@ function digest(file) {
 }
 
 function writeBrokenRoundtripCore(dir) {
-  const core = path.join(dir, 'fake-sing-box');
+  const core = path.join(dir, 'fake-sing-box.mjs');
   writeFileSync(core, `#!/usr/bin/env node
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -82,7 +82,7 @@ if (action === 'merge') {
 }
 
 function writeFailingCompileCore(dir) {
-  const core = path.join(dir, 'failing-sing-box');
+  const core = path.join(dir, 'failing-sing-box.mjs');
   writeFileSync(core, `#!/usr/bin/env node
 import { writeFileSync } from 'node:fs';
 const [, , group, action, output] = process.argv;
@@ -109,12 +109,18 @@ test('classifies supported source descriptors and rejects ambiguous sources', ()
 
 test('Oracle builds from the audited local snapshot without network or cross-version hash checks', async (t) => {
   const dir = tempDir(t);
+  const cfg = loadConfig(ROOT);
+  const recipe = cfg.categories.oracle;
+  assert.deepEqual(recipe, [{
+    local: 'rules/oracle.json',
+    provenance: 'provenance/oracle-20261202.json',
+  }]);
   const license = path.join(ROOT, 'licenses/v2fly-MIT.txt');
   const notice = path.join(ROOT, 'ORACLE-NOTICE.txt');
   const licenseBefore = digest(license);
   const noticeBefore = digest(notice);
   let fetchCalls = 0;
-  const out = await buildCategory('oracle', [ORACLE], [], {
+  const out = await buildCategory('oracle', recipe, cfg.exclude?.oracle, {
     root: ROOT,
     outDir: path.join(dir, 'out'),
     cacheDir: path.join(dir, 'cache'),
@@ -137,7 +143,7 @@ test('Oracle builds from the audited local snapshot without network or cross-ver
   assert.equal(check.status, 0, check.stderr);
 
   const provenance = JSON.parse(
-    readFileSync(path.join(ROOT, ORACLE.provenance), 'utf8'),
+    readFileSync(path.join(ROOT, recipe[0].provenance), 'utf8'),
   );
   const actual = JSON.parse(readFileSync(path.join(dir, 'actual.json'), 'utf8'));
   const members = actual.rules.flatMap((rule) => rule[provenance.inventory.type]);
