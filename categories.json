@@ -1,5 +1,5 @@
 {
-  "_comment": "每个分类的 .srs 构建配方。sources 按顺序合并；singGeosite 取自 SagerNet/sing-geosite（解包现成 .srs），blackmatrix7 取自 Clash YAML（转换）。exclude 为从合并结果中剔除的精确域名（用于去掉与分类无关的第三方共用服务）。base 为 jsDelivr 分发端点。",
+  "_comment": "每个分类的 .srs 构建配方。sources 按顺序合并；singGeosite 取自 SagerNet/sing-geosite（解包现成 .srs），blackmatrix7 取自 Clash YAML（转换），local 使用仓库内已审核 JSON 并以 provenance 固定源码哈希和成员。exclude 为从合并结果中剔除的精确域名（用于去掉与分类无关的第三方共用服务）。base 为 jsDelivr 分发端点。",
   "base": "https://testingcf.jsdelivr.net/gh",
   "categories": {
     "bilibili": [
@@ -21,6 +21,12 @@
     ],
     "anthropic": [
       { "singGeosite": "anthropic" }
+    ],
+    "oracle": [
+      {
+        "local": "rules/oracle.json",
+        "provenance": "provenance/oracle-20261202.json"
+      }
     ]
   },
   "exclude": {

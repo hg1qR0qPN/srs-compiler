@@ -31,6 +31,9 @@ jobs:
           sudo install -m 0755 "sing-box-${SING_BOX_VERSION}-linux-amd64/sing-box" /usr/local/bin/sing-box
           sing-box version
 
+      - name: Test build pipeline
+        run: npm test
+
       - name: Build rule-sets
         run: node build.mjs
 

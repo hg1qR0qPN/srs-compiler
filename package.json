@@ -5,7 +5,8 @@
   "description": "按分类拉取多来源规则文本/现成 srs，合并并编译为 sing-box rule-set (.srs)",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
   },
   "engines": {
     "node": ">=18"

@@ -1,7 +1,7 @@
 # srs-compiler
 
 按分类拉取多个来源的规则（`SagerNet/sing-geosite` 的现成 `.srs`、`blackmatrix7` 的 Clash YAML），
-合并并编译为 sing-box rule-set（`.srs`）。
+或读取仓库内已审核的 source JSON，合并并编译为 sing-box rule-set（`.srs`）。
 
 ## 背景
 
@@ -22,6 +22,7 @@
 ```bash
 npm run build                     # 构建全部分类
 node build.mjs bilibili openai    # 只构建指定分类
+npm test                          # 零依赖 node:test；离线 Oracle 集成测试需要 sing-box
 ```
 
 产物写入 `out/<分类>.srs`。
@@ -47,11 +48,20 @@ out/                   # 生成的 .srs（gitignored）
 | xiaohongshu | `singGeosite: xiaohongshu` |
 | gemini | `singGeosite: google-gemini` |
 | anthropic | `singGeosite: anthropic` |
+| oracle | `local: rules/oracle.json`（由 `provenance/oracle-20261202.json` 固定审核哈希与成员） |
 
 新增分类：编辑 `categories.json`。来源字段：
 
 - `singGeosite`：`SagerNet/sing-geosite@rule-set/geosite-<名>.srs` 分类名（解包现成 `.srs`）；
-- `blackmatrix7`：`blackmatrix7/ios_rule_script@master/rule/Clash/<名>/<名>.yaml` 规则名（转换 Clash YAML）。
+- `blackmatrix7`：`blackmatrix7/ios_rule_script@master/rule/Clash/<名>/<名>.yaml` 规则名（转换 Clash YAML）；
+- `local`：必须同时给 `provenance`。local 只允许引用 `rules/` 内的 `.json`，provenance 只允许引用
+  `provenance/` 内的 `.json`；路径拒绝绝对路径、`..` 和 symlink 越界。
+
+local 输入各读取一次并立即固定为本次构建快照。构建要求快照 SHA-256 等于 provenance 的
+`validation.source_sha256`，且源码成员精确等于 provenance 的 `inventory.type/values/count`。
+编译后还会 decompile 并比较成员集合，不比较 source version、core 版本或跨版本二进制哈希。
+只有成员验证通过后才原子替换 `out/<分类>.srs`；校验或编译失败会保留已有产物。
+更新已审核 local 源时，应同时更新对应 provenance，重新审核后才可构建。
 
 ### 排除无关规则（`exclude`）
 
@@ -66,8 +76,9 @@ out/                   # 生成的 .srs（gitignored）
 ## 自动构建（GitHub Actions）
 
 [`.github/workflows/build.yml`](.github/workflows/build.yml) 每日 18:00 UTC（北京 02:00）及手动触发时：
-拉取上游 → `node build.mjs` → 将变更后的 `out/*.srs` 提交回本仓库。`out/` 是**被跟踪**的（不忽略），
-`.cache/` 为本地中间产物（忽略）。
+运行测试 → 拉取上游（Oracle 除外）→ `node build.mjs` → 将变更后的 `out/*.srs` 提交回本仓库。
+Oracle 只读取仓库内已审核快照，不会拉取上游或自动补域；审核源和 provenance 更新后才会重建。
+`out/` 是**被跟踪**的（不忽略），`.cache/` 为本地中间产物（忽略）。
 
 本地运行同一流程：`npm run build`。
 
@@ -91,5 +102,5 @@ out/                   # 生成的 .srs（gitignored）
 - `MetaCubeX/meta-rules-dat` 的 `meta/geo/geosite/<name>.list`：纯文本（`+.example.com` 表示后缀），较易解析。
 
 从**已编译产物**解包能最大程度保持与 SagerNet 的结果一致（含属性处理），因此本项目默认走解包；
-blackmatrix7 一侧本来就是文本（Clash YAML）。如需纯文本管线，可在 `build.mjs` 中新增 `v2fly`/`metaList`
-来源类型。
+blackmatrix7 一侧本来就是文本（Clash YAML）。Oracle 使用本地审核 JSON 固定内容与来源血缘。
+如需纯文本管线，可在 `build.mjs` 中新增 `v2fly`/`metaList` 来源类型。
