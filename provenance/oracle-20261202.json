@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "name": "oracle",
+  "audited_on": "2026-12-02",
+  "scope": "Full reviewed v2fly Oracle+Java+AddThis brand inventory, plus the official commercial OC1 OCI Object Storage dedicated endpoint namespace. No policy direction or runtime-completeness claim.",
+  "source_sha256": "751b4b5a3f089183efd858bbd5fb8e98779cbc91a5294a00e09eed2cc1549354",
+  "license": {
+    "imported_inventory": "v2fly/domain-list-community MIT; complete data/oracle + include:java + include:addthis expansion at pinned commit. Existing notice retained unchanged.",
+    "notice": "../licenses/v2fly-MIT.txt",
+    "notice_sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+    "supplement": "oci.customer-oci.com is a hostname fact from public Oracle documentation; locally authored rule, without copying Oracle prose or software. Oracle documentation retains its own copyright.",
+    "comparison_only": "SagerNet GPL-3.0-or-later builder/output, Meta GPL-3.0 and blackmatrix GPL-2.0 files were inspected for contents, differences and lineage only; local inventory is independently expanded from MIT v2fly data. No converter code or GPL aggregation additions imported."
+  },
+  "fixed_sources": {
+    "v2fly": {
+      "sha": "5e6ae993cf0ccdf1db43514d7feae56e75cb1542",
+      "date": "2026-12-01T14:51:36Z",
+      "tree": "27462598fda8a5a3f6953cd48edc197889a75645"
+    },
+    "sager_rules": {
+      "sha": "df4819cc697a2c407ec5f8d2cd534f10ddd102b6",
+      "date": "2026-12-01T15:09:03Z",
+      "tree": "0148167f658908a7ca70df233f171ea1903ab78e"
+    },
+    "sager_builder": {
+      "commit": "dd64ae0ebf2ee69166c0510042b3e96c085f27df"
+    },
+    "meta_rules": {
+      "sha": "8c776d93e79d53537d5a31b5fd075b580657bf21",
+      "date": "2026-12-01T11:04:24Z",
+      "tree": "37c9a207b5e15db411859eaad0dac9543b920a92"
+    },
+    "meta_builder": {
+      "commit": "4178770badecb1b349fbcd62c737e0d7a2079729"
+    },
+    "blackmatrix": {
+      "sha": "0b6897dc17e0c513d25449c935a9694818e32f0c",
+      "date": "2026-10-27T21:45:18Z",
+      "tree": "ffbe685685470eca51bde70e9a73c22530d4a09b"
+    },
+    "firefly": {
+      "commit": "c398db13b73bba5c50a61759df5b027af7320b60"
+    }
+  },
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/5e6ae993cf0ccdf1db43514d7feae56e75cb1542/data/oracle",
+      "sha256": "b4b1b50561a4e0d9d4cc1a7e0b6fbb1e7ba07b80ba5a94d1692f0b6cb898288f",
+      "git_blob_sha": "575c48cf22bdb9df4f14d3af257fb63807f7261a",
+      "bytes": 233,
+      "role": "imported MIT inventory"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/5e6ae993cf0ccdf1db43514d7feae56e75cb1542/data/java",
+      "sha256": "f98e4c7cdc38c4f8d18df89b463a4b082b8a6c9a26140c6352d97a5fcac0cf74",
+      "git_blob_sha": "5df155489576bca2a8ef77789589dc79b95935a4",
+      "bytes": 44,
+      "role": "imported MIT inventory"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/5e6ae993cf0ccdf1db43514d7feae56e75cb1542/data/addthis",
+      "sha256": "4ea66ad011b55517d33ed03c2a1e34cf8e2935619becee3cfaa603077f72a35f",
+      "git_blob_sha": "bd505909d025b7cb3ca72e4c61a0f6ae4dd9dd5a",
+      "bytes": 43,
+      "role": "imported MIT inventory"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/8c776d93e79d53537d5a31b5fd075b580657bf21/geo/geosite/oracle.json",
+      "sha256": "4db3c185e005d81687a23c82bbacddd944543d7d0e9fac2dc1536940ac927536",
+      "git_blob_sha": "73a35a1912646a106b09e698b80921b49435c409",
+      "bytes": 536,
+      "role": "comparison/build-lineage only"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Clash/Oracle/Oracle.list",
+      "sha256": "b564015e25104e50ea0b73ceee10fdf828905b4b572e5c80fa3c24d06e714407",
+      "git_blob_sha": "7b7046b3cfdaedf978dcdc1b77940f1e08651011",
+      "bytes": 902,
+      "role": "comparison/build-lineage only"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Clash/Oracle/README.md",
+      "sha256": "840bbe0ab977185c979d953725987986267a9e4036a9cc33112fdfef38bb9e01",
+      "git_blob_sha": "d500d91849f991b4e305511e738257e0b8f350ab",
+      "bytes": 2840,
+      "role": "comparison/build-lineage only"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/dd64ae0ebf2ee69166c0510042b3e96c085f27df/main.go",
+      "sha256": "4405a18494c997b253f40be798b9b153a7206f341ddda1e4bb390943c3454f96",
+      "git_blob_sha": "65eae47424e12f624ba0b954234bb11c9449cd74",
+      "bytes": 11732,
+      "role": "comparison/build-lineage only"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/4178770badecb1b349fbcd62c737e0d7a2079729/.github/workflows/run.yml",
+      "sha256": "37813dea8ae503e580582698fc3fe31ff40695882e9699b8b285b770c2a9dbe8",
+      "git_blob_sha": "2b2ab6bf356d448d98e10f890e2920a8912f2d97",
+      "bytes": 22364,
+      "role": "comparison/build-lineage only"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/4178770badecb1b349fbcd62c737e0d7a2079729/resouces/convert.sh",
+      "sha256": "d8ec17212bd2f9166799a59e9e9dabdd09eaf9f321e994fe5d522b39c6a05a72",
+      "git_blob_sha": "2fadc75b5852c5e14749e66992001063096ae2e7",
+      "bytes": 1375,
+      "role": "comparison/build-lineage only"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/c398db13b73bba5c50a61759df5b027af7320b60/PROXY/Oracle.list",
+      "sha256": "d38257d7dad44f93b29d2b66c2c5955bc60bc5c17beabba31bd947024522dcf5",
+      "git_blob_sha": "938e63c1046adbec4686b36f39e6021fb0fafa9e",
+      "bytes": 892,
+      "role": "comparison/build-lineage only"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/5e6ae993cf0ccdf1db43514d7feae56e75cb1542/LICENSE",
+      "sha256": "b9d84a22870d3f21c91a4c6e410c9cc51d00902f5233ad0c84011479244bf7d2",
+      "git_blob_sha": "1f086538ba3a1d26f46ec44cfda12c2a0c4753a6",
+      "role": "license comparison"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/4178770badecb1b349fbcd62c737e0d7a2079729/LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "role": "license comparison"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/LICENSE",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "git_blob_sha": "d159169d1050894d3ea3b98e1c965c4058208fe1",
+      "role": "license comparison"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/dd64ae0ebf2ee69166c0510042b3e96c085f27df/LICENSE",
+      "sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd",
+      "git_blob_sha": "3e3e29e359d205307555aa41f19fb2a8415de885",
+      "role": "license comparison"
+    }
+  ],
+  "inventory": {
+    "type": "domain_suffix",
+    "count": 20,
+    "values": [
+      ".java",
+      ".oracle",
+      "addthis.com",
+      "addthiscdn.com",
+      "addthisedge.com",
+      "ateam-oracle.com",
+      "bronto.com",
+      "covid19-rx.org",
+      "covid19rx.org",
+      "custhelp.com",
+      "java.com",
+      "java.net",
+      "oci.customer-oci.com",
+      "oracle.com",
+      "oraclecloud.com",
+      "oraclefoundation.org",
+      "oracleimg.com",
+      "oracleinfinity.io",
+      "sun.com",
+      "virtualbox.org"
+    ],
+    "upstream_count": 19,
+    "added": [
+      "oci.customer-oci.com"
+    ],
+    "removed": [],
+    "semantics": "All dotted brand suffixes include root and subdomains. The single-label Java/Oracle TLD entries use .java and .oracle to match proper subdomains without classifying bare java/oracle hostnames. No keywords, regex, IP ranges or shared CDN parent zones."
+  },
+  "official_evidence": [
+    {
+      "file": "official-object-storage.html",
+      "url": "https://docs.oracle.com/en-us/iaas/Content/Object/Concepts/dedicatedendpoints.htm",
+      "status": 200,
+      "bytes": 14493,
+      "sha256": "6d815591510c07cc356c1efe019d21c00096fd9399b7e0d4c31d975fa25ddeea",
+      "observations": [
+        "Commercial OC1 dedicated endpoints use $namespace.objectstorage.$region.oci.customer-oci.com; S3 compat, Swift and PAR examples share the namespace.",
+        "OCI Object Storage Console already uses dedicated endpoints. Existing traditional oraclecloud.com endpoints remain usable.",
+        "Dual-stack format ds.oci.customer-oci.com is under the selected suffix. Official network allowlist advice is broader *.customer-oci.com; this rule deliberately selects the evidenced oci subtree."
+      ]
+    },
+    {
+      "file": "official-identifiers.html",
+      "url": "https://docs.oracle.com/en-us/iaas/Content/General/Concepts/identifiers.htm",
+      "status": 200,
+      "bytes": 14818,
+      "sha256": "5cb340fbfa153ae02dd923727c3d8086bc7bb0a46b53293fa4ef2d0b5797938e",
+      "observations": [
+        "Commercial realm uses oraclecloud.com; Government OC2 uses oraclegovcloud.com. Government domain is outside this chosen baseline and not silently added."
+      ]
+    },
+    {
+      "file": "official-java.html",
+      "url": "https://www.oracle.com/java/technologies/jdk-script-friendly-urls/",
+      "status": 200,
+      "bytes": 44913,
+      "sha256": "e39e5625696eda532cc548b00e208882194e4ccda08ba9e8557d2b75d5b52420",
+      "observations": [
+        "Oracle JDK script-friendly download examples use download.oracle.com, covered by retained oracle.com."
+      ]
+    },
+    {
+      "file": "official-vanity.html",
+      "url": "https://docs.oracle.com/en-us/iaas/content-management/doc/manage-vanity-domains.html",
+      "status": 200,
+      "bytes": 22914,
+      "sha256": "7efc17996f0a5e6f554579257f5ad4a06739d74e3d3a7bd9bb64ac7cc7a5de15",
+      "observations": [
+        "Content Management supports arbitrary customer vanity domains such as www.mycustomer.com. That is not grounds to add all customer domains or cloud-provider IP ranges."
+      ]
+    }
+  ],
+  "existing_candidates": {
+    "sager": {
+      "url": "https://testingcf.jsdelivr.net/gh/SagerNet/sing-geosite@rule-set/geosite-oracle.srs",
+      "commit": "df4819cc697a2c407ec5f8d2cd534f10ddd102b6",
+      "sha256": "f8623aad0994a4c6d6a1c72b4564dd5bd62007fa96d4ff6f145ca33efe4a5054",
+      "bytes": 257,
+      "source_version_after_decompile": 1,
+      "CDN_equals_fixed_commit": true
+    },
+    "meta": {
+      "url": "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@sing/geo/geosite/oracle.srs",
+      "commit": "8c776d93e79d53537d5a31b5fd075b580657bf21",
+      "sha256": "6239b4f3d724ab9d49441f4ff88740b24d93c134c602c4588bf211ccc63177e1",
+      "bytes": 232,
+      "source_version_after_decompile": 2,
+      "CDN_equals_fixed_commit": true
+    },
+    "comparison": {
+      "sager_srs_version": 1,
+      "meta_srs_version": 2,
+      "normalized_suffix_count": 19,
+      "suffixes": [
+        "addthis.com",
+        "addthiscdn.com",
+        "addthisedge.com",
+        "ateam-oracle.com",
+        "bronto.com",
+        "covid19-rx.org",
+        "covid19rx.org",
+        "custhelp.com",
+        "java",
+        "java.com",
+        "java.net",
+        "oracle",
+        "oracle.com",
+        "oraclecloud.com",
+        "oraclefoundation.org",
+        "oracleimg.com",
+        "oracleinfinity.io",
+        "sun.com",
+        "virtualbox.org"
+      ],
+      "meta_minus_sager": [],
+      "sager_minus_meta": [],
+      "blackmatrix_count": 25,
+      "blackmatrix_minus_sager": [
+        "a1cbafa5ea9a6480cb8e9ffba46cbad9-466059813.us-west-2.elb.amazonaws.com",
+        "addthis.com.edgekey.net",
+        "bluekai.com",
+        "eloqua.com",
+        "eloquaeditors.com",
+        "eloquapreview.com",
+        "en25.com",
+        "responsys.net"
+      ],
+      "sager_minus_blackmatrix": [
+        "custhelp.com",
+        "virtualbox.org"
+      ],
+      "normalization_limit": "Leading dot removed for proper hostname suffix comparison. Bare single-label TLD strings java/oracle are separately checked in tld-matches.json; do not infer byte equality or all-input equivalence."
+    },
+    "limited_search": {
+      "sager": {
+        "commit": "df4819cc697a2c407ec5f8d2cd534f10ddd102b6",
+        "tree_entries": 2006,
+        "truncated": false,
+        "oracle_oci_matches": [
+          "geosite-oracle.srs"
+        ]
+      },
+      "meta_geosite": {
+        "commit": "8c776d93e79d53537d5a31b5fd075b580657bf21",
+        "tree_entries": 4052,
+        "truncated": false,
+        "oracle_oci_matches": [
+          "oracle.json",
+          "oracle.srs"
+        ]
+      },
+      "blackmatrix": {
+        "commit": "0b6897dc17e0c513d25449c935a9694818e32f0c",
+        "tree_entries": 14865,
+        "truncated": false,
+        "result": "Oracle list exists at rule/Clash/Oracle/Oracle.list; no separately named OCI/OracleCloud set. Actual 25 suffix contents checked."
+      },
+      "limit": "Exact Oracle/OCI names plus actual Oracle source comparison in these sources only; not a new full audit of all providers."
+    },
+    "conclusion": "Both ready-made SRS inventories cover the mature 19 suffixes but omit documented commercial Object Storage dedicated endpoints. No separate ready-made OracleCloud/OCI candidate found in the exact checked trees. A one-suffix local supplement is warranted. This is not a claim that every public provider lacks it."
+  },
+  "lineage": [
+    "Sager fixed main.go downloads dlc.dat and checksum from v2fly/domain-list-community latest release and converts all categories. SRS branch is not independent corroboration of v2fly.",
+    "Meta fixed workflow builds v2fly community data plus custom aggregate categories, then converts geosite.dat to sing-box source/SRS. oracle.json has exactly the 19 v2fly Oracle+Java+AddThis suffixes. Meta is not an independent brand inventory vote.",
+    "Blackmatrix README attributes Oracle list to LM-Firefly/Rules PROXY/Oracle.list and its Clash conversion. Those are one lineage."
+  ],
+  "validation": {
+    "source_sha256": "751b4b5a3f089183efd858bbd5fb8e98779cbc91a5294a00e09eed2cc1549354",
+    "artifact_sha256": "2b956898157c360f1f03d2c38d3ca42700a9d2944661d7bbfbcc408e2961ad8a",
+    "repeat_sha256": "2b956898157c360f1f03d2c38d3ca42700a9d2944661d7bbfbcc408e2961ad8a",
+    "artifact_bytes": 256,
+    "decompiled_version": 2,
+    "suffix_count": 20,
+    "decompiled_members_identical": true,
+    "positive_count": 55,
+    "negative_count": 16,
+    "all_passed": true,
+    "anonymous_wrapper": "/tmp/singbox-oracle-20261202/sing-box-offline",
+    "note": "Initial restricted Node child spawn returned EPERM; approved offline rerun passed. Match exit 0 alone does not indicate membership.",
+    "core": "sing-box 1.14.3",
+    "core_revision": "73f266705c972971841226e70054dbf5970bc740",
+    "method": "Existing build.ts --rule oracle, anonymous {} config wrapper, real offline compile/decompile/binary match and repeat build; no service startup.",
+    "positive": [
+      "addthis.com",
+      "addthiscdn.com",
+      "addthisedge.com",
+      "ateam-oracle.com",
+      "bronto.com",
+      "cloud.oracle.com",
+      "covid19-rx.org",
+      "covid19rx.org",
+      "custhelp.com",
+      "docs.oracle.com",
+      "download.java.net",
+      "download.oracle.com",
+      "example.addthis.com",
+      "example.addthiscdn.com",
+      "example.addthisedge.com",
+      "example.ateam-oracle.com",
+      "example.bronto.com",
+      "example.covid19-rx.org",
+      "example.covid19rx.org",
+      "example.custhelp.com",
+      "example.java",
+      "example.java.com",
+      "example.java.net",
+      "example.oci.customer-oci.com",
+      "example.oracle",
+      "example.oracle.com",
+      "example.oraclecloud.com",
+      "example.oraclefoundation.org",
+      "example.oracleimg.com",
+      "example.oracleinfinity.io",
+      "example.sun.com",
+      "example.virtualbox.org",
+      "examplens.compat.objectstorage.us-ashburn-1.oci.customer-oci.com",
+      "examplens.objectstorage.us-ashburn-1.ds.oci.customer-oci.com",
+      "examplens.objectstorage.us-ashburn-1.oci.customer-oci.com",
+      "examplens.swiftobjectstorage.us-ashburn-1.oci.customer-oci.com",
+      "foo.java",
+      "foo.oracle",
+      "java.com",
+      "java.net",
+      "login.oracle.com",
+      "objectstorage.us-ashburn-1.oci.customer-oci.com",
+      "objectstorage.us-ashburn-1.oraclecloud.com",
+      "oci.customer-oci.com",
+      "oracle.com",
+      "oraclecloud.com",
+      "oraclefoundation.org",
+      "oracleimg.com",
+      "oracleinfinity.io",
+      "sun.com",
+      "support.custhelp.com",
+      "virtualbox.org",
+      "www.java.com",
+      "www.oracle.com",
+      "www.virtualbox.org"
+    ],
+    "negative": [
+      "192.0.2.1",
+      "2001:db8::1",
+      "amazonaws.com",
+      "company.example.org",
+      "customer-oci.com",
+      "eviloci.customer-oci.com",
+      "eviloracle.com",
+      "example.com",
+      "java",
+      "objectstorage.us-langley-1.oraclegovcloud.com",
+      "oci.customer-oci.com.example.net",
+      "oracle",
+      "oracle.com.example.net",
+      "oraclecloud.com.example.net",
+      "s3.amazonaws.com",
+      "unknown.customer-oci.com"
+    ],
+    "artifact_committed": false
+  },
+  "limits": [
+    "No all-Oracle, all-acquisition-brand, all-government/sovereign-realm or live application traffic completeness claim.",
+    "Government oraclegovcloud.com, unknown customer-oci.com siblings, enterprise vanity/custom domains, shared cloud parent domains and direct IPv4/IPv6 traffic remain outside the selected membership.",
+    "The 19 upstream legacy/marketing suffixes are retained as the mature brand classification. Classification does not imply a service remains active or should be allowed, blocked, direct or proxied.",
+    "No accounts, Oracle business APIs, subscriptions, credentials, real machine routing, VM/TUN, traffic capture, deployment or remote writes used.",
+    "Public publication and Windows-recipe URL activation are separate steps requiring a real verified downloadable artifact."
+  ]
+}
